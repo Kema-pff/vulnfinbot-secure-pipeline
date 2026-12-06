@@ -50,11 +50,11 @@ jobs:
 
       - name: Trivy image scan
         continue-on-error: true
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          image-ref: vulnfinbot:latest
-          format: json
-          output: reports/trivy-report.json
+        run: |
+          docker run --rm \
+            -v /var/run/docker.sock:/var/run/docker.sock \
+            -v "$(pwd)/reports:/out" \
+            aquasec/trivy:latest image --format json --output /out/trivy-report.json vulnfinbot:latest
 
       - name: Start container
         run: |
