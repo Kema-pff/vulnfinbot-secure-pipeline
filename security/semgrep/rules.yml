@@ -1,0 +1,33 @@
+rules:
+  - id: python-eval-usage
+    languages: [python]
+    severity: ERROR
+    message: Use of eval() on possibly untrusted data allows code execution.
+    pattern: eval(...)
+  - id: python-exec-usage
+    languages: [python]
+    severity: ERROR
+    message: Use of exec() allows arbitrary code execution.
+    pattern: exec(...)
+  - id: subprocess-shell-true
+    languages: [python]
+    severity: ERROR
+    message: subprocess with shell=True is vulnerable to command injection.
+    pattern: subprocess.$FUNC(..., shell=True, ...)
+  - id: hardcoded-password
+    languages: [python]
+    severity: WARNING
+    message: Possible hardcoded credential. Use environment variables or a secret store.
+    pattern-regex: (?i)(password|passwd|secret|api_key)\s*=\s*["'][^"']+["']
+  - id: weak-hash-md5-sha1
+    languages: [python]
+    severity: WARNING
+    message: MD5/SHA1 are weak hashes. Use SHA-256 or stronger.
+    pattern-either:
+      - pattern: hashlib.md5(...)
+      - pattern: hashlib.sha1(...)
+  - id: flask-debug-true
+    languages: [python]
+    severity: WARNING
+    message: Flask debug mode must not be enabled outside local development.
+    pattern: $APP.run(..., debug=True, ...)
